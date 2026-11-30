@@ -150,82 +150,117 @@ a {
 }
 
 
+
 /* =========================
    HERO
 ========================= */
 
 .hero {
     min-height: 600px;
-
     padding: 70px 7%;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 50px;
-
     align-items: center;
 
-    background:
-        url("assets/contoh.jpg");
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Background gambar */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+
+    background: url("assets/teras.jpg") center / 100% 100% no-repeat;
+
+    filter: blur(3px);
+
+    z-index: -2;
+}
+
+/* Dark overlay agar tulisan lebih jelas */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.50),
+        rgba(0, 0, 0, 0.25)
+    );
+
+    z-index: -1;
+}
+
+/* Konten hero */
+.hero > * {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content {
     max-width: 580px;
 }
 
+/* Label */
 .hero-label {
     display: inline-block;
 
-    background: #acb3ba;
-
-    color: #495057;
+    background: rgba(255, 255, 255, 0.75);
+    color: #343a40;
 
     padding: 8px 13px;
-
     border-radius: 20px;
 
     font-size: 11px;
-
     font-weight: bold;
 
     margin-bottom: 20px;
 }
 
+/* Judul utama */
 .hero h1 {
     font-size: 58px;
-
-    color: #000000;
+    color: #ffffff;
 
     line-height: 1.05;
-
     margin-bottom: 12px;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
+/* Subjudul */
 .hero h2 {
     font-size: 30px;
-
     line-height: 1.25;
 
     margin-bottom: 18px;
 
-    color: #000000;
+    color: #ffffff;
+
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
+/* Deskripsi */
 .hero p {
-    color: #495057;
+    color: #ffffff;
 
     line-height: 1.7;
-
     font-size: 14px;
 
     max-width: 500px;
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
 }
 
+/* Tombol */
 .hero-buttons {
     display: flex;
-
     gap: 12px;
 
     margin-top: 30px;
@@ -238,7 +273,6 @@ a {
     border-radius: 8px;
 
     font-size: 13px;
-
     font-weight: bold;
 }
 
@@ -255,83 +289,100 @@ a {
 }
 
 
+
+
 /* =========================
    HERO IMAGE
 ========================= */
 
 .hero-image {
     min-height: 400px;
-
+    padding: 35px;
     border-radius: 25px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #ADB5BD,
-            #495057
-        );
+    background: linear-gradient(
+        135deg,
+        #e9ecef,
+        #adb5bd,
+        #495057
+    );
 
     position: relative;
-
     display: flex;
-
-    align-items: flex-end;
-
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
+    gap: 25px;
 
     overflow: hidden;
 }
 
+/* Dekorasi lingkaran */
 .hero-image::before {
-    content: "KOSAN YANTO";
-
+    content: "";
     position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    font-size: 45px;
-
-    font-weight: bold;
-
-    color: rgba(255,255,255,0.35);
-
-    white-space: nowrap;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    top: -100px;
+    right: -80px;
 }
 
+.hero-image::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    bottom: -100px;
+    left: -60px;
+}
+
+/* Judul */
+.hero-image h2 {
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Kartu informasi */
 .hero-card {
     position: relative;
+    z-index: 1;
 
-    width: 80%;
+    width: 90%;
+    padding: 20px;
 
-    margin-bottom: 25px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
 
-    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 16px;
 
-    background: rgba(255,255,255,0.95);
-
-    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
 .hero-card span {
-    font-size: 20px;
+    font-size: 22px;
 }
 
 .hero-card strong {
     display: block;
-
     margin-top: 6px;
-
-    color: #000000;
+    color: #212529;
 }
 
 .hero-card small {
     color: #495057;
-
-    font-size: 11px;
+    font-size: 12px;
 }
+
 
 
 /* =========================
@@ -429,11 +480,7 @@ a {
 
 .room-image-2 {
     background:
-        linear-gradient(
-            135deg,
-            #ADB5BD,
-            #495057
-        );
+        url("assets/kmluar1.jpg") center / 100% 100% no-repeat;
 }
 
 /* =========================

@@ -1,1332 +1,1121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Detail Kamar - Kosan Yanto</title>
 
-
     <style>
-
-        /* =========================
+      /* =========================
            RESET
         ========================= */
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        html {
-            scroll-behavior: smooth;
-        }
+      html {
+        scroll-behavior: smooth;
+      }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: #000000;
-            background: #FFFFFF;
-        }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #000000;
+        background: #ffffff;
+      }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
 
-
-        /* =========================
+      /* =========================
            NAVBAR
         ========================= */
 
-        .navbar {
-            height: 76px;
+      .navbar {
+        height: 76px;
 
-            position: sticky;
-            top: 0;
+        position: sticky;
+        top: 0;
 
-            z-index: 9999;
+        z-index: 9999;
 
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
-            padding: 0 7%;
+        padding: 0 7%;
 
-            background: rgba(255,255,255,0.95);
+        background: rgba(255, 255, 255, 0.95);
 
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
 
-            border-bottom: 1px solid #DEE2E6;
-        }
+        border-bottom: 1px solid #dee2e6;
+      }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
 
-            color: #000000;
-        }
+        color: #000000;
+      }
 
-        .logo-icon {
-            width: 40px;
-            height: 40px;
+      .logo-icon {
+        width: 40px;
+        height: 40px;
 
-            flex-shrink: 0;
+        flex-shrink: 0;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
-            border-radius: 5px;
+        border-radius: 5px;
 
-            /* background: #000000; */
+        /* background: #000000; */
 
-            overflow: hidden;
-        }
+        overflow: hidden;
+      }
 
-        .logo-icon img {
-            width: 40px;
-            height: 40px;
+      .logo-icon img {
+        width: 40px;
+        height: 40px;
 
-            object-fit: contain;
-            display: block;
-        }
+        object-fit: contain;
+        display: block;
+      }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
 
-        .logo-text h2 {
-            font-size: 18px;
-            line-height: 1.1;
-            font-weight: 700;
+      .logo-text h2 {
+        font-size: 18px;
+        line-height: 1.1;
+        font-weight: 700;
 
-            margin: 0;
-        }
+        margin: 0;
+      }
 
-        .logo-text small {
-            margin-top: 3px;
+      .logo-text small {
+        margin-top: 3px;
 
-            font-size: 10px;
-            font-weight: 500;
+        font-size: 10px;
+        font-weight: 500;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
 
-            padding: 10px 15px;
+        padding: 10px 15px;
 
-            border-radius: 9px;
+        border-radius: 9px;
 
-            font-size: 12px;
-            font-weight: 600;
+        font-size: 12px;
+        font-weight: 600;
 
-            color: #495057;
+        color: #495057;
 
-            background: #F1F3F5;
+        background: #f1f3f5;
 
-            transition:
-                background 0.3s ease,
-                color 0.3s ease,
-                transform 0.2s ease;
-        }
+        transition:
+          background 0.3s ease,
+          color 0.3s ease,
+          transform 0.2s ease;
+      }
 
-        .back-link:hover {
-            background: #DEE2E6;
-            color: #000000;
+      .back-link:hover {
+        background: #dee2e6;
+        color: #000000;
 
-            transform: translateX(-2px);
-        }
+        transform: translateX(-2px);
+      }
 
-
-        /* =========================
+      /* =========================
            MAIN
         ========================= */
 
-        .detail-page {
-            max-width: 1100px;
+      .detail-page {
+        max-width: 1100px;
 
-            margin: auto;
+        margin: auto;
 
-            padding: 55px 25px 80px;
-        }
+        padding: 55px 25px 80px;
+      }
 
-
-        /* =========================
+      /* =========================
            HEADING
         ========================= */
 
-        .detail-heading {
-            margin-bottom: 25px;
-        }
+      .detail-heading {
+        margin-bottom: 25px;
+      }
 
-        .detail-heading span {
-            display: block;
+      .detail-heading span {
+        display: block;
 
-            margin-bottom: 7px;
+        margin-bottom: 7px;
 
-            font-size: 10px;
-            font-weight: 700;
+        font-size: 10px;
+        font-weight: 700;
 
-            letter-spacing: 1.5px;
+        letter-spacing: 1.5px;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-        .detail-heading h1 {
-            font-size: 32px;
+      .detail-heading h1 {
+        font-size: 32px;
 
-            line-height: 1.2;
+        line-height: 1.2;
 
-            margin-bottom: 10px;
-        }
+        margin-bottom: 10px;
+      }
 
-        .detail-heading p {
-            max-width: 650px;
+      .detail-heading p {
+        max-width: 650px;
 
-            font-size: 13px;
+        font-size: 13px;
 
-            line-height: 1.7;
+        line-height: 1.7;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-
-        /* =========================
+      /* =========================
            HERO IMAGE
         ========================= */
 
-        .main-photo {
-            width: 100%;
-            height: 470px;
+      .main-photo {
+        width: 100%;
+        height: 470px;
 
-            position: relative;
+        position: relative;
 
-            overflow: hidden;
+        overflow: hidden;
 
-            border-radius: 20px;
+        border-radius: 20px;
 
-            margin-bottom: 25px;
+        margin-bottom: 25px;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #DEE2E6,
-                    #ADB5BD
-                );
+        background: linear-gradient(135deg, #dee2e6, #adb5bd);
 
-            box-shadow:
-                0 15px 40px rgba(0,0,0,0.08);
-        }
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      }
 
-        .main-photo img {
-            width: 100%;
-            height: 100%;
+      .main-photo img {
+        width: 100%;
+        height: 100%;
 
-            object-fit: cover;
+        object-fit: cover;
 
-            display: none;
-        }
+        display: none;
+      }
 
-        .photo-placeholder {
-            position: absolute;
+      .photo-placeholder {
+        position: absolute;
 
-            inset: 0;
+        inset: 0;
 
-            display: flex;
+        display: flex;
 
-            flex-direction: column;
+        flex-direction: column;
 
-            align-items: center;
-            justify-content: center;
+        align-items: center;
+        justify-content: center;
 
-            text-align: center;
+        text-align: center;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-        .photo-placeholder-icon {
-            width: 55px;
-            height: 55px;
+      .photo-placeholder-icon {
+        width: 55px;
+        height: 55px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
-            margin-bottom: 12px;
+        margin-bottom: 12px;
 
-            border-radius: 14px;
+        border-radius: 14px;
 
-            background: rgba(255,255,255,0.7);
+        background: rgba(255, 255, 255, 0.7);
 
-            font-size: 23px;
-        }
+        font-size: 23px;
+      }
 
-        .photo-placeholder strong {
-            font-size: 14px;
+      .photo-placeholder strong {
+        font-size: 14px;
 
-            color: #000000;
-        }
+        color: #000000;
+      }
 
-        .photo-placeholder small {
-            margin-top: 5px;
+      .photo-placeholder small {
+        margin-top: 5px;
 
-            font-size: 10px;
+        font-size: 10px;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-
-        /* =========================
+      /* =========================
            ROOM SUMMARY
         ========================= */
 
-        .room-summary {
-            display: grid;
+      .room-summary {
+        display: grid;
 
-            grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr auto;
 
-            gap: 30px;
+        gap: 30px;
 
-            align-items: center;
+        align-items: center;
 
-            padding: 25px;
+        padding: 25px;
 
-            margin-bottom: 45px;
+        margin-bottom: 45px;
 
-            border: 1px solid #DEE2E6;
+        border: 1px solid #dee2e6;
 
-            border-radius: 16px;
+        border-radius: 16px;
 
-            background: #FFFFFF;
+        background: #ffffff;
 
-            box-shadow:
-                0 10px 30px rgba(0,0,0,0.05);
-        }
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
 
-        .room-summary h2 {
-            font-size: 21px;
+      .room-summary h2 {
+        font-size: 21px;
 
-            margin-bottom: 8px;
-        }
+        margin-bottom: 8px;
+      }
 
-        .room-summary p {
-            max-width: 650px;
+      .room-summary p {
+        max-width: 650px;
 
-            font-size: 12px;
+        font-size: 12px;
 
-            line-height: 1.7;
+        line-height: 1.7;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-        .room-price {
-            text-align: right;
-        }
+      .room-price {
+        text-align: right;
+      }
 
-        .room-price span {
-            display: block;
+      .room-price span {
+        display: block;
 
-            margin-bottom: 5px;
+        margin-bottom: 5px;
 
-            font-size: 9px;
+        font-size: 9px;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-        .room-price strong {
-            display: block;
+      .room-price strong {
+        display: block;
 
-            font-size: 19px;
+        font-size: 19px;
 
-            white-space: nowrap;
-        }
+        white-space: nowrap;
+      }
 
-        .contact-button {
-            display: inline-flex;
+      .contact-button {
+        display: inline-flex;
 
-            align-items: center;
-            justify-content: center;
+        align-items: center;
+        justify-content: center;
 
-            margin-top: 12px;
+        margin-top: 12px;
 
-            padding: 10px 18px;
+        padding: 10px 18px;
 
-            border-radius: 8px;
+        border-radius: 8px;
 
-            background: #000000;
+        background: #000000;
 
-            color: #FFFFFF;
+        color: #ffffff;
 
-            font-size: 11px;
-            font-weight: 600;
+        font-size: 11px;
+        font-weight: 600;
 
-            transition:
-                background 0.3s ease,
-                transform 0.2s ease;
-        }
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
 
-        .contact-button:hover {
-            background: #495057;
+      .contact-button:hover {
+        background: #495057;
 
-            transform: translateY(-2px);
-        }
+        transform: translateY(-2px);
+      }
 
-
-        /* =========================
+      /* =========================
            SECTION
         ========================= */
 
-        .detail-section {
-            margin-bottom: 45px;
-        }
+      .detail-section {
+        margin-bottom: 45px;
+      }
 
-        .section-label {
-            display: block;
+      .section-label {
+        display: block;
 
-            margin-bottom: 7px;
+        margin-bottom: 7px;
 
-            font-size: 9px;
+        font-size: 9px;
 
-            font-weight: 700;
+        font-weight: 700;
 
-            letter-spacing: 1.5px;
+        letter-spacing: 1.5px;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-        .detail-section h2 {
-            font-size: 22px;
+      .detail-section h2 {
+        font-size: 22px;
 
-            margin-bottom: 20px;
-        }
+        margin-bottom: 20px;
+      }
 
-
-        /* =========================
+      /* =========================
            FACILITIES
         ========================= */
 
-        .facility-grid {
-            display: grid;
+      .facility-grid {
+        display: grid;
 
-            grid-template-columns:
-                repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
 
-            gap: 12px;
-        }
+        gap: 12px;
+      }
 
-        .facility-card {
-            display: flex;
+      .facility-card {
+        display: flex;
 
-            align-items: center;
+        align-items: center;
 
-            gap: 12px;
+        gap: 12px;
 
-            padding: 15px;
+        padding: 15px;
 
-            border: 1px solid #DEE2E6;
+        border: 1px solid #dee2e6;
 
-            border-radius: 12px;
+        border-radius: 12px;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    #FFFFFF,
-                    #F8F9FA
-                );
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
 
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
-        }
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
 
-        .facility-card:hover {
-            transform: translateY(-3px);
+      .facility-card:hover {
+        transform: translateY(-3px);
 
-            box-shadow:
-                0 8px 20px rgba(0,0,0,0.06);
-        }
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      }
 
-        .facility-icon {
-            width: 38px;
-            height: 38px;
+      .facility-icon {
+        width: 38px;
+        height: 38px;
 
-            flex-shrink: 0;
+        flex-shrink: 0;
 
-            display: flex;
+        display: flex;
 
-            align-items: center;
-            justify-content: center;
+        align-items: center;
+        justify-content: center;
 
-            border-radius: 9px;
+        border-radius: 9px;
 
-            background: #DEE2E6;
+        background: #dee2e6;
 
-            font-size: 17px;
-        }
+        font-size: 17px;
+      }
 
-        .facility-card strong {
-            display: block;
+      .facility-card strong {
+        display: block;
 
-            margin-bottom: 3px;
+        margin-bottom: 3px;
 
-            font-size: 11px;
-        }
+        font-size: 11px;
+      }
 
-        .facility-card small {
-            font-size: 9px;
+      .facility-card small {
+        font-size: 9px;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-
-        /* =========================
+      /* =========================
            DESCRIPTION
         ========================= */
 
-        .description-box {
-            padding: 25px;
+      .description-box {
+        padding: 25px;
 
-            border-radius: 15px;
+        border-radius: 15px;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #F8F9FA,
-                    #DEE2E6
-                );
+        background: linear-gradient(135deg, #f8f9fa, #dee2e6);
 
-            border: 1px solid #DEE2E6;
-        }
+        border: 1px solid #dee2e6;
+      }
 
-        .description-box p {
-            font-size: 12px;
+      .description-box p {
+        font-size: 12px;
 
-            line-height: 1.8;
+        line-height: 1.8;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-
-        /* =========================
+      /* =========================
            GALLERY
         ========================= */
 
-        .gallery {
-            display: grid;
+      .gallery {
+        display: grid;
 
-            grid-template-columns:
-                repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
 
-            gap: 15px;
-        }
+        gap: 15px;
+      }
 
-        .gallery-item {
-            height: 190px;
+      .gallery-item {
+        height: 190px;
 
-            overflow: hidden;
+        overflow: hidden;
 
-            position: relative;
+        position: relative;
 
-            border-radius: 13px;
+        border-radius: 13px;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #DEE2E6,
-                    #ADB5BD
-                );
-        }
+        background: linear-gradient(135deg, #dee2e6, #adb5bd);
+      }
 
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
 
-            object-fit: cover;
+        object-fit: cover;
 
-            display: none;
-        }
+        display: none;
+      }
 
-        .gallery-placeholder {
-            position: absolute;
+      .gallery-placeholder {
+        position: absolute;
 
-            inset: 0;
+        inset: 0;
 
-            display: flex;
+        display: flex;
 
-            align-items: center;
-            justify-content: center;
+        align-items: center;
+        justify-content: center;
 
-            text-align: center;
+        text-align: center;
 
-            font-size: 10px;
+        font-size: 10px;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-
-        /* =========================
+      /* =========================
            INFO BOX
         ========================= */
 
-        .info-box {
-            display: grid;
+      .info-box {
+        display: grid;
 
-            grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
 
-            gap: 20px;
+        gap: 20px;
 
-            padding: 25px;
+        padding: 25px;
 
-            border: 1px solid #DEE2E6;
+        border: 1px solid #dee2e6;
 
-            border-radius: 15px;
+        border-radius: 15px;
 
-            background: #FFFFFF;
-        }
+        background: #ffffff;
+      }
 
-        .info-item {
-            padding: 5px 0;
-        }
+      .info-item {
+        padding: 5px 0;
+      }
 
-        .info-item strong {
-            display: block;
+      .info-item strong {
+        display: block;
 
-            margin-bottom: 6px;
+        margin-bottom: 6px;
 
-            font-size: 11px;
-        }
+        font-size: 11px;
+      }
 
-        .info-item p {
-            font-size: 11px;
+      .info-item p {
+        font-size: 11px;
 
-            line-height: 1.6;
+        line-height: 1.6;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-
-        /* =========================
+      /* =========================
            BOTTOM CTA
         ========================= */
 
-        .bottom-cta {
-            padding: 35px;
+      .bottom-cta {
+        padding: 35px;
 
-            text-align: center;
+        text-align: center;
 
-            border-radius: 18px;
+        border-radius: 18px;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #DEE2E6,
-                    #ADB5BD
-                );
-        }
+        background: linear-gradient(135deg, #dee2e6, #adb5bd);
+      }
 
-        .bottom-cta h2 {
-            margin-bottom: 8px;
+      .bottom-cta h2 {
+        margin-bottom: 8px;
 
-            font-size: 21px;
-        }
+        font-size: 21px;
+      }
 
-        .bottom-cta p {
-            margin-bottom: 18px;
+      .bottom-cta p {
+        margin-bottom: 18px;
 
-            font-size: 11px;
+        font-size: 11px;
 
-            color: #495057;
-        }
+        color: #495057;
+      }
 
-        .bottom-cta .contact-button {
-            margin-top: 0;
+      .bottom-cta .contact-button {
+        margin-top: 0;
 
-            background: #000000;
-        }
+        background: #000000;
+      }
 
-
-        /* =========================
+      /* =========================
            FOOTER
         ========================= */
 
-        footer {
-            padding: 25px 7%;
+      footer {
+        padding: 25px 7%;
 
-            border-top: 1px solid #DEE2E6;
+        border-top: 1px solid #dee2e6;
 
-            text-align: center;
+        text-align: center;
 
-            background: #F8F9FA;
-        }
+        background: #f8f9fa;
+      }
 
-        footer small {
-            font-size: 9px;
+      footer small {
+        font-size: 9px;
 
-            color: #6C757D;
-        }
+        color: #6c757d;
+      }
 
-
-        /* =========================
+      /* =========================
            MOBILE
         ========================= */
 
-        @media (max-width: 700px) {
+      @media (max-width: 700px) {
+        .navbar {
+          height: 65px;
 
-            .navbar {
-                height: 65px;
-
-                padding: 0 18px;
-            }
-
-            .logo-icon {
-                width: 36px;
-                height: 36px;
-
-                border-radius: 10px;
-            }
-
-            .logo-icon img {
-                width: 25px;
-                height: 25px;
-            }
-
-            .logo-text h2 {
-                font-size: 14px;
-            }
-
-            .logo-text small {
-                font-size: 8px;
-            }
-
-            .back-link {
-                padding: 9px 12px;
-
-                font-size: 10px;
-            }
-
-            .detail-page {
-                padding:
-                    35px 14px 60px;
-            }
-
-            .detail-heading h1 {
-                font-size: 25px;
-            }
-
-            .detail-heading p {
-                font-size: 11px;
-            }
-
-            .main-photo {
-                height: 280px;
-
-                border-radius: 15px;
-            }
-
-            .room-summary {
-                grid-template-columns: 1fr;
-
-                gap: 18px;
-
-                padding: 20px;
-
-                margin-bottom: 35px;
-            }
-
-            .room-summary h2 {
-                font-size: 18px;
-            }
-
-            .room-price {
-                text-align: left;
-            }
-
-            .room-price strong {
-                font-size: 17px;
-            }
-
-            .facility-grid {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 9px;
-            }
-
-            .facility-card {
-                padding: 11px;
-
-                gap: 8px;
-            }
-
-            .facility-icon {
-                width: 32px;
-                height: 32px;
-
-                font-size: 14px;
-            }
-
-            .facility-card strong {
-                font-size: 9px;
-            }
-
-            .facility-card small {
-                font-size: 8px;
-            }
-
-            .detail-section h2 {
-                font-size: 19px;
-            }
-
-            .description-box {
-                padding: 18px;
-            }
-
-            .description-box p {
-                font-size: 10px;
-            }
-
-            .gallery {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 9px;
-            }
-
-            .gallery-item {
-                height: 130px;
-            }
-
-            .info-box {
-                grid-template-columns: 1fr;
-
-                gap: 15px;
-
-                padding: 18px;
-            }
-
-            .bottom-cta {
-                padding: 25px 18px;
-            }
-
+          padding: 0 18px;
         }
 
+        .logo-icon {
+          width: 36px;
+          height: 36px;
 
-        @media (max-width: 380px) {
-
-            .facility-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
+          border-radius: 10px;
         }
 
+        .logo-icon img {
+          width: 25px;
+          height: 25px;
+        }
+
+        .logo-text h2 {
+          font-size: 14px;
+        }
+
+        .logo-text small {
+          font-size: 8px;
+        }
+
+        .back-link {
+          padding: 9px 12px;
+
+          font-size: 10px;
+        }
+
+        .detail-page {
+          padding: 35px 14px 60px;
+        }
+
+        .detail-heading h1 {
+          font-size: 25px;
+        }
+
+        .detail-heading p {
+          font-size: 11px;
+        }
+
+        .main-photo {
+          height: 280px;
+
+          border-radius: 15px;
+        }
+
+        .room-summary {
+          grid-template-columns: 1fr;
+
+          gap: 18px;
+
+          padding: 20px;
+
+          margin-bottom: 35px;
+        }
+
+        .room-summary h2 {
+          font-size: 18px;
+        }
+
+        .room-price {
+          text-align: left;
+        }
+
+        .room-price strong {
+          font-size: 17px;
+        }
+
+        .facility-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+
+          gap: 9px;
+        }
+
+        .facility-card {
+          padding: 11px;
+
+          gap: 8px;
+        }
+
+        .facility-icon {
+          width: 32px;
+          height: 32px;
+
+          font-size: 14px;
+        }
+
+        .facility-card strong {
+          font-size: 9px;
+        }
+
+        .facility-card small {
+          font-size: 8px;
+        }
+
+        .detail-section h2 {
+          font-size: 19px;
+        }
+
+        .description-box {
+          padding: 18px;
+        }
+
+        .description-box p {
+          font-size: 10px;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+
+          gap: 9px;
+        }
+
+        .gallery-item {
+          height: 130px;
+        }
+
+        .info-box {
+          grid-template-columns: 1fr;
+
+          gap: 15px;
+
+          padding: 18px;
+        }
+
+        .bottom-cta {
+          padding: 25px 18px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .facility-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
+  </head>
 
-</head>
-
-
-<body>
-
-
+  <body>
     <!-- ================= NAVBAR ================= -->
 
     <header class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <img src="assets/logo2.png" alt="Logo Kosan Yanto" />
+        </span>
 
-        <a href="index.html" class="logo">
+        <div class="logo-text">
+          <h2>Kosan Yanto</h2>
+          <small>Khusus Perempuan</small>
+        </div>
+      </a>
 
-            <span class="logo-icon">
-                <img src="assets/logo2.png" alt="Logo Kosan Yanto">
-            </span>
-
-            <div class="logo-text">
-                <h2>Kosan Yanto</h2>
-                <small>Khusus Perempuan</small>
-            </div>
-
-        </a>
-
-        <a href="index.html#kamar" class="back-link">
-            ← Kembali
-        </a>
-
+      <a href="index.html#kamar" class="back-link"> ← Kembali </a>
     </header>
-
-
 
     <!-- ================= CONTENT ================= -->
 
     <main class="detail-page">
+      <!-- HEADING -->
 
+      <div class="detail-heading">
+        <span>PILIHAN KAMAR</span>
 
-        <!-- HEADING -->
+        <h1 id="roomTitle">Kamar Mandi Dalam</h1>
 
-        <div class="detail-heading">
+        <p id="roomSubtitle">
+          Informasi lengkap mengenai fasilitas dan kenyamanan kamar yang
+          tersedia di Kosan Yanto.
+        </p>
+      </div>
 
-            <span>PILIHAN KAMAR</span>
+      <!-- FOTO UTAMA -->
 
-            <h1 id="roomTitle">
-                Kamar Mandi Dalam
-            </h1>
+      <div class="main-photo">
+        <img id="mainRoomImage" src="" alt="Foto kamar" />
 
-            <p id="roomSubtitle">
-                Informasi lengkap mengenai fasilitas dan
-                kenyamanan kamar yang tersedia di Kosan Yanto.
-            </p>
+        <div class="photo-placeholder">
+          <div class="photo-placeholder-icon">📷</div>
 
+          <strong> Foto Kamar </strong>
+
+          <small> Foto akan ditampilkan di sini </small>
+        </div>
+      </div>
+
+      <!-- RINGKASAN -->
+
+      <div class="room-summary">
+        <div>
+          <h2 id="summaryTitle">Kamar Mandi Dalam</h2>
+
+          <p id="summaryDescription">
+            Kamar nyaman dengan kamar mandi pribadi di dalam kamar, cocok untuk
+            penghuni yang mengutamakan privasi dan kenyamanan.
+          </p>
         </div>
 
+        <div class="room-price">
+          <span> HARGA SEWA </span>
 
+          <strong id="roomPrice"> Rp - / bulan </strong>
 
-        <!-- FOTO UTAMA -->
-
-        <div class="main-photo">
-
-            <img
-                id="mainRoomImage"
-                src=""
-                alt="Foto kamar"
-            >
-
-            <div class="photo-placeholder">
-
-                <div class="photo-placeholder-icon">
-                    📷
-                </div>
-
-                <strong>
-                    Foto Kamar
-                </strong>
-
-                <small>
-                    Foto akan ditampilkan di sini
-                </small>
-
-            </div>
-
+          <a
+            href="https://wa.me/6287872444482"
+            target="_blank"
+            class="contact-button"
+          >
+            Hubungi Pemilik
+          </a>
         </div>
+      </div>
 
+      <!-- ================= FASILITAS ================= -->
 
+      <section class="detail-section">
+        <span class="section-label"> FASILITAS </span>
 
-        <!-- RINGKASAN -->
+        <h2>Apa Saja yang Ada di Dalam Kamar?</h2>
 
-        <div class="room-summary">
-
-            <div>
-
-                <h2 id="summaryTitle">
-                    Kamar Mandi Dalam
-                </h2>
-
-                <p id="summaryDescription">
-                    Kamar nyaman dengan kamar mandi pribadi
-                    di dalam kamar, cocok untuk penghuni yang
-                    mengutamakan privasi dan kenyamanan.
-                </p>
-
-            </div>
-
-
-            <div class="room-price">
-
-                <span>
-                    HARGA SEWA
-                </span>
-
-                <strong>
-                    Rp — / bulan
-                </strong>
-
-                <a
-                    href="https://wa.me/628XXXXXXXXXX"
-                    target="_blank"
-                    class="contact-button"
-                >
-                    Hubungi Pemilik
-                </a>
-
-            </div>
-
+        <div class="facility-grid" id="facilityGrid">
+          <!-- Diisi JavaScript -->
         </div>
+      </section>
 
+      <!-- ================= TENTANG KAMAR ================= -->
 
+      <section class="detail-section">
+        <span class="section-label"> INFORMASI KAMAR </span>
 
-        <!-- ================= FASILITAS ================= -->
+        <h2>Tentang Kamar</h2>
 
-        <section class="detail-section">
+        <div class="description-box">
+          <p id="longDescription">
+            Kamar dirancang untuk memberikan tempat tinggal yang nyaman, aman,
+            dan tenang bagi penghuni Kosan Yanto.
+          </p>
+        </div>
+      </section>
 
-            <span class="section-label">
-                FASILITAS
-            </span>
+      <!-- ================= GALERI ================= -->
 
-            <h2>
-                Apa Saja yang Ada di Dalam Kamar?
-            </h2>
+      <section class="detail-section">
+        <span class="section-label"> GALERI </span>
 
+        <h2>Foto Kamar</h2>
 
-            <div class="facility-grid" id="facilityGrid">
+        <div class="gallery">
+          <div class="gallery-item">
+            <img id="gallery1" src="" alt="Foto kamar" />
 
-                <!-- Diisi JavaScript -->
+            <div class="gallery-placeholder">Foto kamar 11</div>
+          </div>
 
-            </div>
+          <div class="gallery-item">
+            <img id="gallery2" src="" alt="Foto kamar" />
 
-        </section>
+            <div class="gallery-placeholder">Foto kamar 2</div>
+          </div>
 
+          <div class="gallery-item">
+            <img id="gallery3" src="" alt="Foto kamar" />
 
+            <div class="gallery-placeholder">Foto kamar 3</div>
+          </div>
+        </div>
+      </section>
 
-        <!-- ================= TENTANG KAMAR ================= -->
+      <!-- ================= CTA ================= -->
 
-        <section class="detail-section">
+      <section class="bottom-cta">
+        <h2>Tertarik dengan Kamar Ini?</h2>
 
-            <span class="section-label">
-                INFORMASI KAMAR
-            </span>
+        <p>
+          Hubungi pemilik untuk mengetahui ketersediaan kamar dan informasi
+          lebih lanjut.
+        </p>
 
-            <h2>
-                Tentang Kamar
-            </h2>
-
-            <div class="description-box">
-
-                <p id="longDescription">
-                    Kamar dirancang untuk memberikan tempat
-                    tinggal yang nyaman, aman, dan tenang bagi
-                    penghuni Kosan Yanto.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= GALERI ================= -->
-
-        <section class="detail-section">
-
-            <span class="section-label">
-                GALERI
-            </span>
-
-            <h2>
-                Foto Kamar
-            </h2>
-
-
-            <div class="gallery">
-
-                <div class="gallery-item">
-
-                    <img
-                        id="gallery1"
-                        src=""
-                        alt="Foto kamar"
-                    >
-
-                    <div class="gallery-placeholder">
-                        Foto kamar 1
-                    </div>
-
-                </div>
-
-
-                <div class="gallery-item">
-
-                    <img
-                        id="gallery2"
-                        src=""
-                        alt="Foto kamar"
-                    >
-
-                    <div class="gallery-placeholder">
-                        Foto kamar 2
-                    </div>
-
-                </div>
-
-
-                <div class="gallery-item">
-
-                    <img
-                        id="gallery3"
-                        src=""
-                        alt="Foto kamar"
-                    >
-
-                    <div class="gallery-placeholder">
-                        Foto kamar 3
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= CTA ================= -->
-
-        <section class="bottom-cta">
-
-            <h2>
-                Tertarik dengan Kamar Ini?
-            </h2>
-
-            <p>
-                Hubungi pemilik untuk mengetahui ketersediaan
-                kamar dan informasi lebih lanjut.
-            </p>
-
-            <a
-                href="https://wa.me/628XXXXXXXXXX"
-                target="_blank"
-                class="contact-button"
-            >
-                Hubungi via WhatsApp
-            </a>
-
-        </section>
-
-
+        <a
+          href="https://wa.me/6287872444482"
+          target="_blank"
+          class="contact-button"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </section>
     </main>
-
-
 
     <!-- ================= FOOTER ================= -->
 
     <footer>
-
-        <small>
-            © 2026 Kosan Yanto. All Rights Reserved.
-        </small>
-
+      <small> © 2026 Kosan Yanto. All Rights Reserved. </small>
     </footer>
-
-
 
     <!-- ================= JAVASCRIPT ================= -->
 
     <script>
-
-        /*
+      /*
         ==================================================
         DATA KAMAR
         ==================================================
         */
 
-        const roomData = {
+      const roomData = {
+        dalam: {
+          title: "Kamar Mandi Dalam",
 
-            dalam: {
+          price: "Rp 700.000 / bulan",
 
-                title: "Kamar Mandi Dalam",
+          subtitle: "Kamar nyaman dengan kamar mandi pribadi di dalam kamar.",
 
-                subtitle:
-                    "Kamar nyaman dengan kamar mandi pribadi di dalam kamar.",
+          description:
+            "Kamar nyaman dengan kamar mandi pribadi di dalam kamar, cocok untuk penghuni yang mengutamakan privasi dan kenyamanan.",
 
-                description:
-                    "Kamar nyaman dengan kamar mandi pribadi di dalam kamar, cocok untuk penghuni yang mengutamakan privasi dan kenyamanan.",
+          longDescription:
+            "Kamar Mandi Dalam merupakan pilihan yang cocok bagi penghuni yang mengutamakan privasi. Kamar dilengkapi kamar mandi pribadi sehingga penghuni tidak perlu berbagi kamar mandi dengan penghuni lainnya. Detail fasilitas dan kondisi kamar dapat disesuaikan dengan kondisi sebenarnya setelah foto dan informasi lengkap tersedia.",
 
-                longDescription:
-                    "Kamar Mandi Dalam merupakan pilihan yang cocok bagi penghuni yang mengutamakan privasi. Kamar dilengkapi kamar mandi pribadi sehingga penghuni tidak perlu berbagi kamar mandi dengan penghuni lainnya. Detail fasilitas dan kondisi kamar dapat disesuaikan dengan kondisi sebenarnya setelah foto dan informasi lengkap tersedia.",
-
-                facilities: [
-
-                    {
-                        icon: "🛏️",
-                        name: "Kasur",
-                        desc: "Tempat tidur"
-                    },
-
-                    {
-                        icon: "🚿",
-                        name: "Kamar Mandi Dalam",
-                        desc: "Pribadi di dalam kamar"
-                    },
-
-                    {
-                        icon: "🪑",
-                        name: "Meja",
-                        desc: "Meja untuk aktivitas"
-                    },
-
-                    {
-                        icon: "🌬️",
-                        name: "Ventilasi",
-                        desc: "Sirkulasi udara"
-                    },
-
-                    {
-                        icon: "💡",
-                        name: "Pencahayaan",
-                        desc: "Penerangan kamar"
-                    },
-
-                    {
-                        icon: "🔐",
-                        name: "Kunci Kamar",
-                        desc: "Keamanan kamar"
-                    }
-
-                ],
-
-                images: [
-
-                    "assets/kamar-dalam-depan.jpg",
-                    "assets/kamar-dalam-1.jpg",
-                    "assets/kamar-dalam-2.jpg",
-                    "assets/kamar-dalam-3.jpg"
-
-                ]
-
+          facilities: [
+            {
+              icon: "🛏️",
+              name: "Kasur",
+              desc: "Tempat tidur",
             },
 
+            {
+              icon: "🚿",
+              name: "Kamar Mandi Dalam",
+              desc: "Pribadi di dalam kamar",
+            },
 
-            luar: {
+            {
+              icon: "🪑",
+              name: "Meja",
+              desc: "Meja untuk aktivitas",
+            },
 
-                title: "Kamar Mandi Luar",
+            {
+              icon: "🌬️",
+              name: "Ventilasi",
+              desc: "Sirkulasi udara",
+            },
 
-                subtitle:
-                    "Kamar nyaman dengan akses kamar mandi bersama yang bersih dan terawat.",
+            {
+              icon: "💡",
+              name: "Pencahayaan",
+              desc: "Penerangan kamar",
+            },
 
-                description:
-                    "Kamar nyaman dengan akses kamar mandi bersama, cocok bagi penghuni yang mengutamakan pilihan sewa yang lebih ekonomis.",
+            {
+              icon: "🔐",
+              name: "Kunci Kamar",
+              desc: "Keamanan kamar",
+            },
+          ],
 
-                longDescription:
-                    "Kamar Mandi Luar merupakan pilihan bagi penghuni yang menginginkan kamar yang nyaman dengan pilihan sewa yang lebih ekonomis. Kamar mandi berada di area bersama dan dapat digunakan oleh penghuni sesuai dengan ketentuan yang berlaku.",
+          images: [
+            "assets/kamar-dalam-depan.jpg",
+            "assets/kamar-dalam-1.jpg",
+            "assets/kamar-dalam-2.jpg",
+            "assets/kamar-dalam-3.jpg",
+          ],
+        },
 
-                facilities: [
+        luar: {
+          title: "Kamar Mandi Luar",
 
-                    {
-                        icon: "🛏️",
-                        name: "Kasur",
-                        desc: "Tempat tidur"
-                    },
+          price: "Rp 600.000 / bulan",
 
-                    {
-                        icon: "🚿",
-                        name: "Kamar Mandi Luar",
-                        desc: "Area kamar mandi bersama"
-                    },
+          subtitle:
+            "Kamar nyaman dengan akses kamar mandi bersama yang bersih dan terawat.",
 
-                    {
-                        icon: "🪑",
-                        name: "Meja",
-                        desc: "Meja untuk aktivitas"
-                    },
+          description:
+            "Kamar nyaman dengan akses kamar mandi bersama, cocok bagi penghuni yang mengutamakan pilihan sewa yang lebih ekonomis.",
 
-                    {
-                        icon: "🌬️",
-                        name: "Ventilasi",
-                        desc: "Sirkulasi udara"
-                    },
+          longDescription:
+            "Kamar Mandi Luar merupakan pilihan bagi penghuni yang menginginkan kamar yang nyaman dengan pilihan sewa yang lebih ekonomis. Kamar mandi berada di area bersama dan dapat digunakan oleh penghuni sesuai dengan ketentuan yang berlaku.",
 
-                    {
-                        icon: "💡",
-                        name: "Pencahayaan",
-                        desc: "Penerangan kamar"
-                    },
+          facilities: [
+            {
+              icon: "🛏️",
+              name: "Kasur",
+              desc: "Tempat tidur",
+            },
 
-                    {
-                        icon: "🔐",
-                        name: "Kunci Kamar",
-                        desc: "Keamanan kamar"
-                    }
+            {
+              icon: "🚿",
+              name: "Kamar Mandi Luar",
+              desc: "Area kamar mandi bersama",
+            },
 
-                ],
+            {
+              icon: "🪑",
+              name: "Meja",
+              desc: "Meja untuk aktivitas",
+            },
 
-                images: [
+            {
+              icon: "🌬️",
+              name: "Ventilasi",
+              desc: "Sirkulasi udara",
+            },
 
-                    "assets/kamar-luar-depan.jpg",
-                    "assets/kamar-luar-1.jpg",
-                    "assets/kamar-luar-2.jpg",
-                    "assets/kamar-luar-3.jpg"
+            {
+              icon: "💡",
+              name: "Pencahayaan",
+              desc: "Penerangan kamar",
+            },
 
-                ]
+            {
+              icon: "🔐",
+              name: "Kunci Kamar",
+              desc: "Keamanan kamar",
+            },
+          ],
 
-            }
+          images: [
+            "assets/kamar-luar-depan.jpg",
+            "assets/kamar-luar-1.jpg",
+            "assets/kamar-luar-2.jpg",
+            "assets/kmluar1.jpg",
+          ],
+        },
+      };
 
-        };
-
-
-
-        /*
+      /*
         ==================================================
         BACA TIPE KAMAR DARI URL
         ==================================================
         */
 
-        const params =
-            new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(window.location.search);
 
-        const roomType =
-            params.get("tipe") || "dalam";
+      const roomType = params.get("tipe") || "dalam";
 
-        const room =
-            roomData[roomType] || roomData.dalam;
+      const room = roomData[roomType] || roomData.dalam;
 
-
-
-        /*
+      /*
         ==================================================
         TAMPILKAN DATA
         ==================================================
         */
 
-        document.title =
-            room.title + " - Kosan Yanto";
+      document.title = room.title + " - Kosan Yanto";
 
-        document.getElementById("roomTitle").textContent =
-            room.title;
+      document.getElementById("roomTitle").textContent = room.title;
 
-        document.getElementById("roomSubtitle").textContent =
-            room.subtitle;
+      document.getElementById("roomSubtitle").textContent = room.subtitle;
 
-        document.getElementById("summaryTitle").textContent =
-            room.title;
+      document.getElementById("summaryTitle").textContent = room.title;
 
-        document.getElementById("summaryDescription").textContent =
-            room.description;
+      document.getElementById("summaryDescription").textContent =
+        room.description;
 
-        document.getElementById("longDescription").textContent =
-            room.longDescription;
+      document.getElementById("roomPrice").textContent = room.price;
 
+      document.getElementById("longDescription").textContent =
+        room.longDescription;
 
-
-        /*
+      /*
         ==================================================
         FASILITAS
         ==================================================
         */
 
-        const facilityGrid =
-            document.getElementById("facilityGrid");
+      const facilityGrid = document.getElementById("facilityGrid");
 
-        room.facilities.forEach(function(item) {
+      room.facilities.forEach(function (item) {
+        const card = document.createElement("div");
 
-            const card =
-                document.createElement("div");
+        card.className = "facility-card";
 
-            card.className =
-                "facility-card";
-
-            card.innerHTML = `
+        card.innerHTML = `
 
                 <div class="facility-icon">
                     ${item.icon}
@@ -1346,80 +1135,50 @@
 
             `;
 
-            facilityGrid.appendChild(card);
+        facilityGrid.appendChild(card);
+      });
 
-        });
-
-
-
-        /*
+      /*
         ==================================================
         FOTO
         ==================================================
         */
 
-        const mainImage =
-            document.getElementById("mainRoomImage");
+      const mainImage = document.getElementById("mainRoomImage");
 
-        const placeholder =
-            document.querySelector(".photo-placeholder");
+      const placeholder = document.querySelector(".photo-placeholder");
 
-
-        /*
+      /*
         FOTO UTAMA
         */
 
-        mainImage.src =
-            room.images[0];
+      mainImage.src = room.images[0];
 
-        mainImage.onload =
-            function() {
+      mainImage.onload = function () {
+        mainImage.style.display = "block";
 
-                mainImage.style.display =
-                    "block";
+        placeholder.style.display = "none";
+      };
 
-                placeholder.style.display =
-                    "none";
-
-            };
-
-
-        /*
+      /*
         GALERI
         */
 
-        const galleryImages = [
+      const galleryImages = [
+        document.getElementById("gallery1"),
+        document.getElementById("gallery2"),
+        document.getElementById("gallery3"),
+      ];
 
-            document.getElementById("gallery1"),
-            document.getElementById("gallery2"),
-            document.getElementById("gallery3")
+      galleryImages.forEach(function (image, index) {
+        image.src = room.images[index + 1];
 
-        ];
+        image.onload = function () {
+          image.style.display = "block";
 
-
-        galleryImages.forEach(
-            function(image, index) {
-
-                image.src =
-                    room.images[index + 1];
-
-                image.onload =
-                    function() {
-
-                        image.style.display =
-                            "block";
-
-                        image.nextElementSibling.style.display =
-                            "none";
-
-                    };
-
-            }
-        );
-
+          image.nextElementSibling.style.display = "none";
+        };
+      });
     </script>
-
-
-</body>
-
+  </body>
 </html>
